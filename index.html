@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1c">
+<title>Shadow Strike STORE | Free Fire Top-Up</title>
+<style>
+:root{--bg:#080c19;--panel:#111a30;--panel2:#16213b;--text:#f4f7ff;--muted:#aab5cc;--cyan:#49e5ff;--purple:#9867ff;--line:#263451}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,#25205a 0,transparent 38%),var(--bg);color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px max(5vw,20px);border-bottom:1px solid #ffffff14;background:#080c19c9;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+.logo{font-weight:900;letter-spacing:1px}.logo span{color:var(--cyan)}nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px}
+main{max-width:1120px;margin:auto;padding:56px 22px 80px}.hero{text-align:center;padding:35px 0 42px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.02;margin:14px 0}.hero h1 span{color:var(--cyan);text-shadow:0 0 28px #49e5ff55}.hero p{color:var(--muted);max-width:590px;margin:0 auto 25px;line-height:1.7}.tag{display:inline-block;border:1px solid #49e5ff55;background:#49e5ff12;padding:9px 15px;border-radius:30px;color:#bff7ff;font-size:12px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:22px 0}.section-title h2{margin:0;font-size:25px}.section-title p{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}.product:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#49e5ff12;right:-40px;top:-45px}.diamond{font-size:30px}.product h3{margin:10px 0 4px;font-size:19px}.qty{color:var(--muted);font-size:13px}.price{font-size:24px;font-weight:850;margin:17px 0 14px}.price small{font-size:11px;color:var(--muted);font-weight:500}.buy{width:100%;border:0;border-radius:10px;padding:12px;background:linear-gradient(90deg,var(--cyan),#9c8aff);font-weight:900;color:#07101d;cursor:pointer}.buy:hover{filter:brightness(1.08)}
+.checkout{margin-top:38px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.checkout h2{margin-top:0}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}.field input,.field select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#080e20;color:var(--text);font:inherit}.note{font-size:12px;color:var(--muted);line-height:1.6}.summary{background:#0b1224;border:1px solid var(--line);padding:18px;border-radius:14px}.summary p{display:flex;justify-content:space-between;color:var(--muted)}.summary strong{color:var(--text)}.notice{margin-top:14px;padding:13px;border-radius:10px;background:#ffbd5914;border:1px solid #ffbd5944;color:#ffd99b;font-size:12px;line-height:1.6}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #ffffff12;font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#182544;border:1px solid var(--cyan);padding:14px 18px;border-radius:12px;display:none;max-width:90%;z-index:5}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.checkout{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.section-title{display:block}.section-title p{margin-top:6px}}
+</style>
+</head>
+<body>
+<header><div class="logo">SHADOW STRIKE <span>STORE</span></div><nav><a href="#diamonds">Diamonds</a><a href="#order">Order</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">FAST • SIMPLE • SECURE</div><h1>LEVEL UP YOUR<br><span>GAME.</span></h1><p>Welcome to Shadow Strike STORE. Choose a diamond package and enter your player details to prepare an order.</p><div class="tag">💎 FREE FIRE DIAMOND TOP-UP</div></section>
+<section id="diamonds"><div class="section-title"><h2>Diamond Packages</h2><p>Diamond packages and prices in Sri Lankan Rupees.</p></div>
+<div class="grid" id="products"></div></section>
+<section class="checkout" id="order">
+<div><h2>Complete your order</h2><p class="note">Select a package, then enter your in-game Player ID. Never enter your game password or OTP.</p>
+<div class="field"><label for="player">Free Fire Player ID</label><input id="player" inputmode="numeric" placeholder="Enter your Player ID"></div>
+<div class="field"><label for="region">Region</label><select id="region"><option>Sri Lanka</option><option>Other</option></select></div>
+<div class="field"><label for="package">Selected package</label><select id="package"></select></div>
+<button class="buy" onclick="prepareOrder()">Continue to payment setup</button>
+<div class="notice">Online payments are not active in this demo. A verified merchant account and secure server-side payment integration are required before accepting money.</div>
+</div>
+<div><h2>Order summary</h2><div class="summary"><p><span>Store</span><strong>Shadow Strike STORE</strong></p><p><span>Package</span><strong id="sumPackage">Not selected</strong></p><p><span>Price</span><strong id="sumPrice">Set price</strong></p></div>
+<p class="note">After payment integration, the server must verify the payment provider's notification before marking an order as paid. Do not trust a success message shown only in the browser.</p>
+</div>
+</section>
+</main>
+<footer>Shadow Strike STORE · Fan-made independent storefront concept. Not affiliated with or endorsed by Garena.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const items=[
+ {name:"100 Diamonds",qty:"Starter pack",price:"Rs. 300"},
+ {name:"310 Diamonds",qty:"Popular pack",price:"Rs. 300"},
+ {name:"520 Diamonds",qty:"Value pack",price:"Rs. 450"},
+ {name:"1060 Diamonds",qty:"Big pack",price:"Rs. 950"},
+ {name:"2180 Diamonds",qty:"Mega pack",price:"Rs. 2,500"},
+ {name:"5600 Diamonds",qty:"Ultimate pack",price:"Rs. 6,000"}
+];
+const products=document.getElementById('products'), select=document.getElementById('package');
+items.forEach((p,i)=>{
+ const card=document.createElement('article');card.className='product';
+ card.innerHTML=`<div class="diamond">💎</div><h3>${p.name}</h3><div class="qty">${p.qty}</div><div class="price">${p.price}</div><button class="buy" type="button" data-index="${i}">Select package</button>`;
+ products.appendChild(card);
+ const option=document.createElement('option');option.value=i;option.textContent=p.name;select.appendChild(option);
+});
+function updateSummary(){const p=items[Number(select.value)];document.getElementById('sumPackage').textContent=p.name;document.getElementById('sumPrice').textContent=p.price;}
+select.addEventListener('change',updateSummary);
+products.addEventListener('click',e=>{if(e.target.matches('button[data-index]')){select.value=e.target.dataset.index;updateSummary();document.getElementById('order').scrollIntoView({behavior:'smooth'});}});
+updateSummary();
+function prepareOrder(){
+ const player=document.getElementById('player').value.trim();
+ if(!/^[0-9]{5,20}$/.test(player)){showToast('Please enter a valid numeric Player ID.');return;}
+ const p=items[Number(select.value)];
+ showToast(`Demo order prepared: ${p.name} for Player ID ${player}. Online payment is not connected yet.`);
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',4500);}
+</script>
+</body>
+</html>
